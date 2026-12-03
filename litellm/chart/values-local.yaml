@@ -78,6 +78,27 @@ service:
   type: ClusterIP
   port: 4000
 
+# 通过 Docker Desktop 自带的 ingress-nginx 暴露 LiteLLM。
+# litellm.localhost 会自动解析到本机，无需手工配置 hosts。
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+    # 聊天接口使用 SSE 流式返回，关闭代理缓冲并延长超时。
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+  hosts:
+    - host: litellm.localhost
+      paths:
+        - path: /
+          pathType: Prefix
+  # 本地 HTTP 入口不配置 TLS；公网部署前必须添加域名和 HTTPS 证书。
+  tls: []
+
 migrationJob:
   enabled: true
   backoffLimit: 4
