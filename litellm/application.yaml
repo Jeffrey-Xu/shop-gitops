@@ -1,0 +1,26 @@
+# ArgoCD 只负责管理 LiteLLM，不影响现有 shop Application。
+# 首次部署时刻意不写 automated：先渲染和审查，人工确认后再 Sync。
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: litellm
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Jeffrey-Xu/shop-gitops.git
+    targetRevision: main
+    path: litellm/chart
+    helm:
+      releaseName: litellm
+      valueFiles:
+        - values-local.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: litellm
+  syncPolicy:
+    # 等首次验收通过后，再添加 automated.prune/selfHeal。
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - ServerSideApply=true

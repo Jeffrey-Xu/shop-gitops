@@ -1,0 +1,253 @@
+{
+  "upstream_repository": "https://github.com/BerriAI/litellm",
+  "upstream_commit": "d8c2482e14bcb2f270365ab259dde73c8afc280d",
+  "upstream_path": "litellm/deploy/helm/litellm",
+  "chart_version": "1.0.0",
+  "excluded_directories": [
+    "ci",
+    "tests"
+  ],
+  "file_count": 40,
+  "files": [
+    {
+      "path": ".helmignore",
+      "git_blob_sha1": "6b8d3002acdb2a5f84a71187b6247497a930671b",
+      "sha256": "004332a708e44ab8f17bd33bd32bbde6034d49109f452858a143bdffb6913b36",
+      "size": 185
+    },
+    {
+      "path": "Chart.yaml",
+      "git_blob_sha1": "7f308a454f52c9e8df21a604b603b82b1b542ff8",
+      "sha256": "82a6eb95a98ccbc60a388d8d6c567066ffc171b7f5a837cc226ec35501505200",
+      "size": 324
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "0cae706dc60778212e9a8ce0539a903702b48c4b",
+      "sha256": "bb4145dce2cdc1918bec5d5a3f43bdd73520fd2a5c0224686d1165c8a1ff670b",
+      "size": 18249
+    },
+    {
+      "path": "templates/NOTES.txt",
+      "git_blob_sha1": "a046e4e5280c6318c3a61296dc7f834b07cf8bbb",
+      "sha256": "fc29503c39fb1aa194db26f771ca3cf0d573e9224dbedb173d410d670ce44a73",
+      "size": 6134
+    },
+    {
+      "path": "templates/_helpers.tpl",
+      "git_blob_sha1": "827c55d2aef86d522f99d82007d234e98c8408d9",
+      "sha256": "dcb7ed5c18d07165d7413d53911911f52b6b0d7179e3af77f0d0c567c486f4be",
+      "size": 30033
+    },
+    {
+      "path": "templates/_workload.tpl",
+      "git_blob_sha1": "9ddbcfae35a037637b5a61229b051589e8deafe5",
+      "sha256": "1e5779600b8a9468282b7969a2314bc618c43a730cf940168ff86c3071837f37",
+      "size": 20315
+    },
+    {
+      "path": "templates/backend/deployment.yaml",
+      "git_blob_sha1": "2fede61b7446ce5ab76bfe93717788011a45c544",
+      "sha256": "c2fa3add4be5dbbd6dd0b7004efd9a1431344e0742c438ae9cce439fa97ca7f2",
+      "size": 6841
+    },
+    {
+      "path": "templates/backend/hpa.yaml",
+      "git_blob_sha1": "62efaacb830f49048c16cfc3dc3c60e1701e25d6",
+      "sha256": "e7b4c1737767b2e508e4ee3ec9e0c69275544679b18735b72ca9acc24d67cc06",
+      "size": 1195
+    },
+    {
+      "path": "templates/backend/keda.yaml",
+      "git_blob_sha1": "ee32b8909c37a6b5c4b30ca85c75c8ec8d8c5af1",
+      "sha256": "79bfe013ab578e237670f48f0bbea41874f0b5b340e152e46478ad73384db0da",
+      "size": 279
+    },
+    {
+      "path": "templates/backend/poddisruptionbudget.yaml",
+      "git_blob_sha1": "ed40bda0d7c7c63e1c11a1cb8f3ae6a1f11f0fa1",
+      "sha256": "f78840aa1c56ad22bb3af36db584ae2d2c6ccb9e6772b30f52216392713d9b14",
+      "size": 270
+    },
+    {
+      "path": "templates/backend/service.yaml",
+      "git_blob_sha1": "cd11ad95ccf0e77f6e1db7d6ea73fa5fe024026d",
+      "sha256": "4e0b1da39167e172f69940c65584deb727203820bc176dcab2cee9ff28b70ab2",
+      "size": 713
+    },
+    {
+      "path": "templates/extra-resources.yaml",
+      "git_blob_sha1": "bd809ffb696c4926a8eb6c5ca8ab191c60133373",
+      "sha256": "76da7b05530b0069db8da805e9757f088eff0c05c5bbe86096bc321373e9799e",
+      "size": 74
+    },
+    {
+      "path": "templates/gateway/configmap.yaml",
+      "git_blob_sha1": "3cd053d6110c567f2b47a35cef31d7efd9224999",
+      "sha256": "1020cf1fe11bbdb4ddac41c39c99be4236482c3cc34450ef0a5792c7dc65694e",
+      "size": 586
+    },
+    {
+      "path": "templates/gateway/deployment.yaml",
+      "git_blob_sha1": "9db08850e26c64dc85a74e8efc8cc09a3c7fab6a",
+      "sha256": "2b3209bb400f3ccaf9ef8cb06cfd824362f7dce53b2e892a2687e0d1e9f526ef",
+      "size": 103
+    },
+    {
+      "path": "templates/gateway/hpa.yaml",
+      "git_blob_sha1": "d416a6056bd74df2b2343ae12fa7cb18952a55fd",
+      "sha256": "c890ef69b7656982ce6e8aa108ae4253a70c50913764ed04b85dffe74f1c1923",
+      "size": 130
+    },
+    {
+      "path": "templates/gateway/keda.yaml",
+      "git_blob_sha1": "d46085ffef1485bfcc158c1d9d27f758b3687602",
+      "sha256": "b7a2388b4ef8444bbdd7788940fcade76f0554e6e082260d43f6d995823a6a7b",
+      "size": 132
+    },
+    {
+      "path": "templates/gateway/poddisruptionbudget.yaml",
+      "git_blob_sha1": "313e3cc7535357eb1069ace6250d3cd714f8fe96",
+      "sha256": "b3828b98eb9a8c5db0faf3ab022310bc3fbb89a804c1d4b8d72a921a7c564407",
+      "size": 270
+    },
+    {
+      "path": "templates/gateway/service-metrics.yaml",
+      "git_blob_sha1": "e33ae8c63e363d522f56b08a8efbaaec9f3c74b6",
+      "sha256": "b83aa0840ee8187def16c424f17124e4cd36f2d230daf513072a19e5256d3b34",
+      "size": 151
+    },
+    {
+      "path": "templates/gateway/service.yaml",
+      "git_blob_sha1": "8f3e7ad06730b7b70f4e4b2d0f5fcee0411686e7",
+      "sha256": "a099895f5d1cfd5f8dd83e540dcce8fe8991836f3f26b88de17d9b9b58bd0571",
+      "size": 100
+    },
+    {
+      "path": "templates/gateway/servicemonitor.yaml",
+      "git_blob_sha1": "3e5d538b4e0f2e915b3c43375d285ed271d9bbb6",
+      "sha256": "b32254390a2351f505a2555d17f56f4d3cd5bfaea80d0622d74227497d24e752",
+      "size": 152
+    },
+    {
+      "path": "templates/ingress.yaml",
+      "git_blob_sha1": "506b232db5a2235d800b34248f0a4fbd7af0079d",
+      "sha256": "0e5cfa7b8de663362475b4b1e62db1e7efc979df2625759af0e1bda6f8c0d925",
+      "size": 19090
+    },
+    {
+      "path": "templates/liteadmin.yaml",
+      "git_blob_sha1": "bc5f2c9510b249535e96eccf01992f18e9c29485",
+      "sha256": "9f97c365e6f63e617873acd41dac4238aa3ba516381c07cc08454cf4b7e102ba",
+      "size": 3284
+    },
+    {
+      "path": "templates/migrations-job.yaml",
+      "git_blob_sha1": "67ad8fa6b1e8e81eab3e46dcd119fdad220dc5cd",
+      "sha256": "2d117e387471d3a59436f086083676a90cea8ba5cb33a34731bf6a58467c8c64",
+      "size": 5458
+    },
+    {
+      "path": "templates/monolith/deployment.yaml",
+      "git_blob_sha1": "7bad16386e15551fe6ed4a47188e6d226b96f79e",
+      "sha256": "cd702995d55653628d0e02af8048d89de8d91fa2b42dd9a0b2a1f881525b0f44",
+      "size": 93
+    },
+    {
+      "path": "templates/monolith/hpa.yaml",
+      "git_blob_sha1": "ee9180e71bbf0beb3a264f1c90bded947c79800d",
+      "sha256": "0be5d5a7f8f4f30284b9e20aa7c499e7f655dd3d419b80806af38ec9d20631b4",
+      "size": 118
+    },
+    {
+      "path": "templates/monolith/keda.yaml",
+      "git_blob_sha1": "d4054432e382e8983e3a2e4e26cb21710fa23983",
+      "sha256": "f2b08f20590f221a0165e8e93df3f208959620c3bfe27114a10048154c4ea770",
+      "size": 120
+    },
+    {
+      "path": "templates/monolith/poddisruptionbudget.yaml",
+      "git_blob_sha1": "2be83e57dfc9ab3e96a977bc59962408e3e7d0b3",
+      "sha256": "b2b09d235de67191a678ab19f6fb899e4a3b3faaa2a55fec0b9a09bbf06578fb",
+      "size": 252
+    },
+    {
+      "path": "templates/monolith/service-metrics.yaml",
+      "git_blob_sha1": "07a68c453dfc9ea3e1e95bf6c61e4b5a2e9ace44",
+      "sha256": "c7280b68badd57fe654812c3f70708faa353411243dd13bf82830fae271c3876",
+      "size": 139
+    },
+    {
+      "path": "templates/monolith/service.yaml",
+      "git_blob_sha1": "4f87259983a60b07db9d3201e51f0337c57066dd",
+      "sha256": "753d4eb74867624bdb53e580850bf43abc4c7baa0aad26600301b992e5535865",
+      "size": 90
+    },
+    {
+      "path": "templates/monolith/servicemonitor.yaml",
+      "git_blob_sha1": "29a51a379f28194a4645b80f13d580040d2f222c",
+      "sha256": "3efe9da8ddf7ac124d8c10ef4686dd9622b1476b356feef9e27af04471ed394d",
+      "size": 140
+    },
+    {
+      "path": "templates/secret-masterkey.yaml",
+      "git_blob_sha1": "3af2ee6f07d728c8f24560f08589d51bfe322080",
+      "sha256": "9165edc562946f385951b011f6445e7c841ef43a4223c9b6215fb02f7e2498ac",
+      "size": 708
+    },
+    {
+      "path": "templates/serviceaccount.yaml",
+      "git_blob_sha1": "9b1171a3e9015202b77ee249971eb3967ced90cb",
+      "sha256": "dc9cd93cc2ec03a7f4ead7553afa4323142c08ed181bc3bcbd1c2d690cfd1ae6",
+      "size": 1630
+    },
+    {
+      "path": "templates/tests/test-connection.yaml",
+      "git_blob_sha1": "bc258c927903e6d0968f234d0e3adda950d423e2",
+      "sha256": "4765d3826f751b0d7ef80550dcdf3948497d36fd9540f59e532e285302c9c0d2",
+      "size": 1905
+    },
+    {
+      "path": "templates/ui/deployment.yaml",
+      "git_blob_sha1": "095988f7fa0036b68a420500ec7eb51cc404f492",
+      "sha256": "230105ca2b8a64123c226b3f11e30cd14ca735e5645d3ab60a3cb7d4a22a9895",
+      "size": 4969
+    },
+    {
+      "path": "templates/ui/hpa.yaml",
+      "git_blob_sha1": "67e17b269c7551db9e9f84153266bac2c27fb0ed",
+      "sha256": "cea5be613edb34b41fe74e5619f91ee27bdafcdf36f6d373afd4b77fd7d9719a",
+      "size": 1135
+    },
+    {
+      "path": "templates/ui/keda.yaml",
+      "git_blob_sha1": "ec45d235d16c312113b855c256a100566caecb62",
+      "sha256": "8a259ee84209cd876b2573ea0cdaa1f55bfab9630489b7cec496aa2d5eac8ffc",
+      "size": 249
+    },
+    {
+      "path": "templates/ui/poddisruptionbudget.yaml",
+      "git_blob_sha1": "fa4bb44612c283973119826fa0f7271135e6cacd",
+      "sha256": "70c8605bdfa8179efade342a2276c7e6360cff7f6925c42bda055ac38592c3eb",
+      "size": 245
+    },
+    {
+      "path": "templates/ui/service.yaml",
+      "git_blob_sha1": "d544d9d61481f726006301aa892144d34c248039",
+      "sha256": "6fa51903bbcf0f64e111f5c6f018cb15176f157b83240804313c5e3e9cf81e15",
+      "size": 673
+    },
+    {
+      "path": "values.schema.json",
+      "git_blob_sha1": "3aafbe68fe630be1f1edad9c3ea6f62be530085e",
+      "sha256": "d14170ef8f6cb86881c09912e8a009bf93eea99461bf6ff35b75526dc95944fa",
+      "size": 3580
+    },
+    {
+      "path": "values.yaml",
+      "git_blob_sha1": "dbe83c9218768689bd4f600a5a6371b3cd8b61c7",
+      "sha256": "032b75af7525f75f8fbf10dde67121cb16d11cd1c5d37c73f76e1a1b2c3de098",
+      "size": 34985
+    }
+  ]
+}

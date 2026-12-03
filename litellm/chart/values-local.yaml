@@ -1,0 +1,150 @@
+# LiteLLM 本地 Docker Desktop 配置。
+# 这个文件可以被提交到 Git：这里只放地址和资源限制，不放任何真实密钥。
+
+# 固定资源名称，避免 Service 变成 litellm-litellm。
+fullnameOverride: litellm
+
+monolith:
+  enabled: true
+
+image:
+  repository: ghcr.io/berriai/litellm
+  # tag 用于识别，digest 才真正固定镜像内容。
+  # 该 digest 已由 docker pull ghcr.io/berriai/litellm:lts 实测验证。
+  tag: lts
+  digest: sha256:d770eb46b377f417c8de10b8ae33c82a86fe193fa639f3b7010588f4c37d068b
+  pullPolicy: IfNotPresent
+
+masterKey:
+  secretName: litellm-master-key-secret
+  secretKey: master-key
+
+database:
+  writer:
+    host: host.docker.internal
+    port: 5432
+    dbname: litellm
+    sslMode: disable
+    # 这三个字段属于 passwordSecret；官方 Chart 1.0.0 的实际结构如下。
+    passwordSecret:
+      name: litellm-writer-secret
+      usernameKey: username
+      passwordKey: password
+
+redis:
+  host: host.docker.internal
+  port: 6379
+  ssl: false
+
+migrationJob:
+  enabled: true
+  hooks:
+    helm:
+      enabled: false
+    argocd:
+      enabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+gateway:
+  replicaCount: 1
+  numWorkers: 1
+  envSecrets:
+    - litellm-env
+  extraEnv:
+    - name: STORE_MODEL_IN_DB
+      value: "True"
+
+  config:
+    create: true
+    proxy_config:
+      model_list:
+        - model_name: deepseek-chat
+          litellm_params:
+            model: deepseek/deepseek-chat
+            api_key: os.environ/DEEPSEEK_API_KEY
+            timeout: 300
+            stream_timeout: 60
+            keepalive_seconds: 15
+          model_info:
+            mode: chat
+
+      router_settings:
+        routing_strategy: simple-shuffle
+        redis_host: os.environ/REDIS_HOST
+        redis_port: os.environ/REDIS_PORT
+
+      litellm_settings:
+        callbacks:
+          - prometheus
+        set_verbose: false
+        json_logs: true
+        request_timeout: 600
+
+      general_settings:
+        master_key: os.environ/LITELLM_MASTER_KEY
+        store_model_in_db: true
+        database_connection_pool_limit: 5
+        proxy_config_reload_interval_seconds: 30
+        trusted_proxy_ranges: []
+        background_health_checks: true
+        health_check_interval: 300
+        health_check_details: false
+
+  service:
+    type: ClusterIP
+    port: 4000
+
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+  startupProbe:
+    httpGet:
+      path: /health/readiness
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 10
+    failureThreshold: 30
+
+  livenessProbe:
+    httpGet:
+      path: /health/liveliness
+      port: http
+    periodSeconds: 15
+    timeoutSeconds: 10
+    failureThreshold: 6
+
+  readinessProbe:
+    httpGet:
+      path: /health/readiness
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 10
+    failureThreshold: 3
+
+  hpa:
+    enabled: false
+
+  pdb:
+    enabled: false
+
+  metricsServer:
+    enabled: true
+    port: 4001
+
+  serviceMonitor:
+    enabled: true
+    labels:
+      release: kube-prometheus-stack
+    interval: 15s
+    scrapeTimeout: 10s
